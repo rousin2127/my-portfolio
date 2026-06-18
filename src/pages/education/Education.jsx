@@ -6,10 +6,10 @@ const Education = () => {
     return (
         <div id="Education" className="max-w-6xl mx-auto py-6 px-10 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
 
-            {/* LEFT SIDE – IMAGE */}
             <motion.div
                 initial={{ opacity: 0, x: -40 }}
-                animate={{ opacity: 1, x: 0 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
             >
                 <img
@@ -19,16 +19,22 @@ const Education = () => {
                 />
             </motion.div>
 
-            {/* RIGHT SIDE – EDUCATION DETAILS */}
             <motion.div
                 initial={{ opacity: 0, x: 40 }}
-                animate={{ opacity: 1, x: 0 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
                 className="text-lg leading-relaxed"
             >
-                <h1 className="text-3xl font-bold text-green-500 mb-4">
+                <motion.h1
+                    className="text-3xl font-bold text-green-500 mb-4"
+                    initial={{ opacity: 0, y: -10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5 }}
+                >
                     Educational Qualification
-                </h1>
+                </motion.h1>
 
                 <p className="text-gray-700 mb-4">
                     I am currently studying at <span className="text-green-600 font-semibold">

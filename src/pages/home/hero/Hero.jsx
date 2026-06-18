@@ -2,14 +2,13 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import HeroImg from '../../../assets/rou.png';
 import { BsLinkedin } from 'react-icons/bs';
-import { MdOutgoingMail } from 'react-icons/md';
 import { FaGithub } from 'react-icons/fa';
 import { BiLogoGmail } from 'react-icons/bi';
 import { Link } from 'react-router';
 
 const Hero = () => {
     return (
-        <div id='Hero' className=" text-white inter flex flex-col-reverse lg:flex-row items-center justify-between  gap-16 lg:py-20 px-10 ">
+        <div id='Hero' className="max-w-6xl mx-auto text-white inter flex flex-col-reverse lg:flex-row items-center justify-between gap-16 lg:py-20 px-10">
 
             {/* LEFT TEXT */}
             <motion.div
@@ -23,7 +22,7 @@ const Hero = () => {
                 </p>
 
                 <h1 className="lg:text-3xl text-xl font-bold leading-tight">
-                    Hello I’m <br />
+                    Hello I'm <br />
                     <span className='lg:text-4xl text-2xl'>MD. <span className='text-green-400'>ROUSIN</span></span>
                 </h1>
 
@@ -40,35 +39,27 @@ const Hero = () => {
                         DOWNLOAD CV ⬇
                     </a>
 
-                    <div className="flex gap-4   text-3xl ">
-                        <Link to={'https://github.com/rousin2127'} target="_blank">
-                        <FaGithub  className='' />
+                    <div className="flex gap-4 text-3xl">
+                        <Link to="https://github.com/rousin2127" target="_blank" rel="noopener noreferrer">
+                            <FaGithub />
                         </Link>
-                        <Link to={'https://www.linkedin.com/in/rousin/'} target="_blank">
-                        <BsLinkedin className='bg-white text-green-500 rounded' />
+                        <Link to="https://www.linkedin.com/in/rousin/" target="_blank" rel="noopener noreferrer">
+                            <BsLinkedin className="bg-white text-green-500 rounded" />
                         </Link>
-                        <a href='mailto:rousinmd@gmail.com' target='"_blank'>
-                        <BiLogoGmail />
+                        <a href="mailto:rousinmd@gmail.com">
+                            <BiLogoGmail />
                         </a>
-                        
-                        
-                        
-                        <i className="ri-linkedin-line"></i>
-                        <i className="ri-youtube-line"></i>
-                        <i className="ri-twitter-line"></i>
                     </div>
                 </div>
             </motion.div>
 
             {/* RIGHT IMAGE + ROTATING CIRCLE */}
-            {/* RIGHT IMAGE + ROTATING CIRCLE */}
             <motion.div
-                initial={{ opacity: 0 }}
+                initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 2, duration: 0.4, ease: "easeIn" }}
+                transition={{ delay: 0.3, duration: 0.6, ease: "easeOut" }}
                 className="relative w-[350px] h-[350px] flex items-center justify-center"
             >
-                {/* SVG BEHIND IMG */}
                 <motion.svg
                     className="absolute lg:h-[357px] lg:w-[357px] h-[290px] w-[290px] z-0"
                     fill="transparent"
@@ -97,14 +88,13 @@ const Hero = () => {
                             repeat: Infinity,
                             repeatType: "reverse",
                         }}
-                    ></motion.circle>
+                    />
                 </motion.svg>
 
-                {/* IMAGE ON TOP */}
                 <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 2.4, duration: 0.4, ease: "easeOut" }}
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 0.6, duration: 0.5, ease: "easeOut" }}
                     className="z-10"
                 >
                     <img

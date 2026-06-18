@@ -16,6 +16,15 @@ html {
   scroll-behavior: smooth;
 }
 
+#Hero,
+#About,
+#Skills,
+#Education,
+#Projects,
+#Contact {
+  scroll-margin-top: 6rem;
+}
+
 .rotating-dashed-circle {
   position: absolute;
   inset: 0;

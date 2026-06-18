@@ -1,5 +1,6 @@
 import React from "react";
-import { useParams } from "react-router";
+import { motion } from "framer-motion";
+import { Link, useParams } from "react-router";
 import Event from "../../assets/event.png";
 import Dev from "../../assets/dev.png";
 import Skill from "../../assets/skill.png";
@@ -52,13 +53,34 @@ const ProjectDetails = () => {
   const { id } = useParams();
   const project = projectData[id];
 
-  if (!project) return <h1 className="text-center text-red-500">Project Not Found</h1>;
+  if (!project) {
+    return (
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        className="text-center py-20"
+      >
+        <h1 className="text-red-500 text-2xl mb-4">Project Not Found</h1>
+        <Link to="/home" className="text-green-500 hover:underline">
+          Back to Home
+        </Link>
+      </motion.div>
+    );
+  }
 
   return (
-    <div className="max-w-4xl mx-auto p-6">
-      <img
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5 }}
+      className="max-w-4xl mx-auto p-6"
+    >
+      <motion.img
         src={project.image}
         alt={project.name}
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.5 }}
         className="w-full h-64 object-cover rounded-xl shadow-lg mb-6"
       />
 
@@ -66,52 +88,56 @@ const ProjectDetails = () => {
         {project.name}
       </h1>
 
-      {/* Tech Stack */}
       <h2 className="text-xl font-semibold text-green-600 mb-2">Tech Stack:</h2>
       <div className="flex flex-wrap gap-2 mb-6">
         {project.techStack.map((tech, index) => (
-          <span
-            key={index}
+          <motion.span
+            key={tech}
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: index * 0.08 }}
             className="bg-green-100 border border-green-400 text-green-700 px-3 py-1 rounded-full text-sm"
           >
             {tech}
-          </span>
+          </motion.span>
         ))}
       </div>
 
-      {/* Description */}
       <p className="text-gray-700 mb-6">{project.description}</p>
 
-      {/* Links */}
       <div className="flex gap-4 mb-6">
         <a
           href={project.liveLink}
           target="_blank"
-          className="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600"
+          rel="noopener noreferrer"
+          className="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition"
         >
           Live Project
         </a>
         <a
           href={project.githubLink}
           target="_blank"
-          className="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600"
+          rel="noopener noreferrer"
+          className="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition"
         >
           GitHub Repo
         </a>
       </div>
 
-      {/* Challenges */}
       <h2 className="text-xl font-semibold text-green-600 mb-2">
         Challenges Faced:
       </h2>
       <p className="text-gray-700 mb-6">{project.challenges}</p>
 
-      {/* Improvements */}
       <h2 className="text-xl font-semibold text-green-600 mb-2">
         Future Improvements:
       </h2>
-      <p className="text-gray-700">{project.improvements}</p>
-    </div>
+      <p className="text-gray-700 mb-8">{project.improvements}</p>
+
+      <Link to="/home/project" className="text-green-600 hover:text-green-700 font-medium">
+        ← Back to Projects
+      </Link>
+    </motion.div>
   );
 };
 

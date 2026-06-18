@@ -1,12 +1,24 @@
 import React from "react";
+import { motion } from "framer-motion";
+import { Link } from "react-router";
 import { Facebook, Github, Linkedin, Mail, Phone } from "lucide-react";
+import { navLinks } from "../../constants/navLinks";
 
 const Footer = () => {
+    const quickLinks = navLinks.filter((link) =>
+        ["Home", "Projects", "Skills", "Contact"].includes(link.label)
+    );
+
     return (
-        <footer className="bg-gray-900 text-gray-300 mt-20 inter">
+        <motion.footer
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="w-full bg-gray-900 text-gray-300 mt-20 inter"
+        >
             <div className="max-w-6xl mx-auto px-6 py-12 grid md:grid-cols-3 gap-10">
 
-                {/* BRAND */}
                 <div>
                     <h2 className="text-2xl font-bold text-white mb-3">
                         MD.ROUSIN<span className="text-green-500"></span>
@@ -15,40 +27,32 @@ const Footer = () => {
                         A passionate full-stack developer crafting clean UI & powerful web solutions.
                     </p>
 
-                    {/* Social Icons */}
                     <div className="flex gap-4 mt-5">
-                        <a href="#" className="hover:text-green-500 transition">
+                        <a href="#" className="hover:text-green-500 transition" aria-label="Facebook">
                             <Facebook size={22} />
                         </a>
-                        <a href="#" className="hover:text-green-500 transition">
+                        <a href="https://github.com/rousin2127" target="_blank" rel="noopener noreferrer" className="hover:text-green-500 transition" aria-label="GitHub">
                             <Github size={22} />
                         </a>
-                        <a href="#" className="hover:text-green-500 transition">
+                        <a href="https://www.linkedin.com/in/rousin/" target="_blank" rel="noopener noreferrer" className="hover:text-green-500 transition" aria-label="LinkedIn">
                             <Linkedin size={22} />
                         </a>
                     </div>
                 </div>
 
-                {/* QUICK LINKS */}
                 <div>
                     <h3 className="text-xl font-semibold text-white mb-4">Quick Links</h3>
                     <ul className="space-y-3">
-                        <li>
-                            <a href="#Navbar" className="hover:text-green-500">Home</a>
-                        </li>
-                        <li>
-                            <a href="#Projects" className="hover:text-green-500">Projects</a>
-                        </li>
-                        <li>
-                            <a href="#Skills" className="hover:text-green-500">Skills</a>
-                        </li>
-                        <li>
-                            <a href="#Contact" className="hover:text-green-500">Contact</a>
-                        </li>
+                        {quickLinks.map(({ label, to }) => (
+                            <li key={label}>
+                                <Link to={to} className="hover:text-green-500">
+                                    {label}
+                                </Link>
+                            </li>
+                        ))}
                     </ul>
                 </div>
 
-                {/* CONTACT INFO */}
                 <div>
                     <h3 className="text-xl font-semibold text-white mb-4">Contact Info</h3>
 
@@ -82,10 +86,12 @@ const Footer = () => {
                 </div>
             </div>
 
-            <div className="border-t border-gray-700 py-5 text-center text-gray-400 text-sm">
-                © {new Date().getFullYear()} MD. ROUSIN — All Rights Reserved.
+            <div className="border-t border-gray-700">
+                <p className="max-w-6xl mx-auto px-6 py-5 text-center text-gray-400 text-sm">
+                    © {new Date().getFullYear()} MD. ROUSIN — All Rights Reserved.
+                </p>
             </div>
-        </footer>
+        </motion.footer>
     );
 };
 
