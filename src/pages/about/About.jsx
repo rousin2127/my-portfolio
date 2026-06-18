@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import Aimg from "../../assets/ap23.png"
+import Aimg from "../../assets/md.png"
 const About = () => {
   const [activeTab, setActiveTab] = useState("about");
 
@@ -25,7 +25,7 @@ const About = () => {
         <motion.img
           src={Aimg}
           alt="profile"
-          className=" lg:h-100 transform scale-x-[-1] h-80 "
+          className=" lg:h-100 transform scale-x-[-1] h-80 rounded-lg"
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6 }}
